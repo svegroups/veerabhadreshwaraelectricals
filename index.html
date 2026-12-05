@@ -109,6 +109,17 @@ html[data-theme="light"] svg [fill="#374151"]{fill:#374151!important}
 html[data-theme="light"] svg [stroke="#374151"]{stroke:#374151!important}
 html[data-theme="light"] svg [fill="#15803D"]{fill:#15803D!important}
 html[data-theme="light"] svg [stroke="#15803D"]{stroke:#15803D!important}
+.theme-switch{display:inline-flex;align-items:center;gap:.55rem;white-space:nowrap;cursor:pointer}
+.theme-switch-track{display:inline-flex;align-items:center;width:46px;height:26px;padding:3px;border-radius:9999px;background:#334155;transition:background-color .2s ease}
+.theme-switch-knob{display:flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:9999px;background:#F8FAFC;color:#334155;box-shadow:0 1px 3px rgba(0,0,0,.25);transform:translateX(0);transition:transform .2s ease,background-color .2s ease,color .2s ease}
+.theme-switch-knob svg{width:13px;height:13px}
+.theme-switch-sun{display:none}
+.theme-switch[aria-checked="true"] .theme-switch-track{background:#1D4ED8}
+.theme-switch[aria-checked="true"] .theme-switch-knob{transform:translateX(20px);background:#FFF;color:#1D4ED8}
+.theme-switch[aria-checked="true"] .theme-switch-moon{display:none}
+.theme-switch[aria-checked="true"] .theme-switch-sun{display:block}
+html[data-theme="light"] .theme-switch{color:#111827}
+@media(prefers-reduced-motion:reduce){.theme-switch-track,.theme-switch-knob{transition:none}}
 </style>
 </head>
 <body class="bg-paperBg text-inkPrimary font-sans antialiased selection:bg-engNavy selection:text-white">
@@ -134,7 +145,7 @@ html[data-theme="light"] svg [stroke="#15803D"]{stroke:#15803D!important}
 <button type="button" onclick="navigateToSection('estimator')" class="hover:text-engNavy transition-colors">Scope Estimator</button>
 <button type="button" onclick="navigateToSection('divisions')" class="hover:text-engNavy transition-colors">Divisions</button>
 <button type="button" onclick="navigateToSection('survey')" class="hover:text-engNavy transition-colors">Site Survey</button>
-<button type="button" id="theme-toggle-desktop" onclick="toggleTheme()" aria-label="Toggle color theme" aria-pressed="false" class="px-3 py-2 rounded-md border border-ruleBorder text-inkPrimary text-xs font-semibold hover:bg-paperBg transition-colors">Switch to light mode</button>
+<button type="button" id="theme-toggle-desktop" onclick="toggleTheme()" class="theme-switch text-xs font-semibold" role="switch" aria-label="Switch to light mode" aria-checked="false"><span class="theme-switch-track" aria-hidden="true"><span class="theme-switch-knob"><svg class="theme-switch-moon" viewBox="0 0 20 20" fill="currentColor"><path d="M16.5 12.2A7.2 7.2 0 0 1 7.8 3.5a7.3 7.3 0 1 0 8.7 8.7Z"/></svg><svg class="theme-switch-sun" viewBox="0 0 20 20" fill="currentColor"><path d="M10 5.2a4.8 4.8 0 1 0 0 9.6 4.8 4.8 0 0 0 0-9.6ZM9 1h2v2H9V1Zm0 16h2v2H9v-2ZM1 9h2v2H1V9Zm16 0h2v2h-2V9ZM3.64 2.22l1.42-1.42 1.41 1.42-1.41 1.41-1.42-1.41Zm9.9 14.14 1.42-1.42 1.41 1.42-1.41 1.41-1.42-1.41ZM15 2.22l1.42-1.42 1.41 1.42-1.41 1.41L15 2.22ZM1.93 15.07l1.41-1.42 1.42 1.42-1.42 1.41-1.41-1.41Z"/></svg></span></span><span class="theme-switch-label">Dark mode</span></button>
 <button type="button" onclick="navigateToSection('survey')" class="px-4 py-2 rounded-md bg-engNavy hover:bg-engNavyDark text-white font-semibold transition-colors">Request Survey</button>
 </nav>
 
@@ -148,7 +159,7 @@ html[data-theme="light"] svg [stroke="#15803D"]{stroke:#15803D!important}
 <button type="button" onclick="navigateToSection('estimator'); toggleMobileMenu();" class="block w-full text-left py-2 text-sm font-medium text-inkPrimary">Scope Estimator</button>
 <button type="button" onclick="navigateToSection('divisions'); toggleMobileMenu();" class="block w-full text-left py-2 text-sm font-medium text-inkPrimary">Divisions</button>
 <button type="button" onclick="navigateToSection('survey'); toggleMobileMenu();" class="block w-full text-left py-2 text-sm font-medium text-inkPrimary">Site Survey</button>
-<button type="button" id="theme-toggle-mobile" onclick="toggleTheme()" aria-label="Toggle color theme" aria-pressed="false" class="w-full text-left py-2 text-sm font-medium text-inkPrimary">Switch to light mode</button>
+<button type="button" id="theme-toggle-mobile" onclick="toggleTheme()" class="theme-switch py-2 text-sm font-medium text-inkPrimary" role="switch" aria-label="Switch to light mode" aria-checked="false"><span class="theme-switch-track" aria-hidden="true"><span class="theme-switch-knob"><svg class="theme-switch-moon" viewBox="0 0 20 20" fill="currentColor"><path d="M16.5 12.2A7.2 7.2 0 0 1 7.8 3.5a7.3 7.3 0 1 0 8.7 8.7Z"/></svg><svg class="theme-switch-sun" viewBox="0 0 20 20" fill="currentColor"><path d="M10 5.2a4.8 4.8 0 1 0 0 9.6 4.8 4.8 0 0 0 0-9.6ZM9 1h2v2H9V1Zm0 16h2v2H9v-2ZM1 9h2v2H1V9Zm16 0h2v2h-2V9ZM3.64 2.22l1.42-1.42 1.41 1.42-1.41 1.41-1.42-1.41Zm9.9 14.14 1.42-1.42 1.41 1.42-1.41 1.41-1.42-1.41ZM15 2.22l1.42-1.42 1.41 1.42-1.41 1.41L15 2.22ZM1.93 15.07l1.41-1.42 1.42 1.42-1.42 1.41-1.41-1.41Z"/></svg></span></span><span class="theme-switch-label">Dark mode</span></button>
 <button type="button" onclick="navigateToSection('survey'); toggleMobileMenu();" class="w-full py-2.5 rounded-md bg-engNavy text-white text-sm font-semibold">Request Survey</button>
 </div>
 </header>
@@ -1025,8 +1036,9 @@ function applyTheme(theme) {
   const isLight = theme === 'light';
   document.documentElement.dataset.theme = isLight ? 'light' : 'dark';
   document.querySelectorAll('#theme-toggle-desktop, #theme-toggle-mobile').forEach((button) => {
-    button.textContent = isLight ? 'Switch to dark mode' : 'Switch to light mode';
-    button.setAttribute('aria-pressed', String(isLight));
+    button.querySelector('.theme-switch-label').textContent = isLight ? 'Light mode' : 'Dark mode';
+    button.setAttribute('aria-label', isLight ? 'Switch to dark mode' : 'Switch to light mode');
+    button.setAttribute('aria-checked', String(isLight));
   });
   document.querySelector('meta[name="theme-color"]').setAttribute('content', isLight ? '#F8FAFC' : '#0B1120');
 }
