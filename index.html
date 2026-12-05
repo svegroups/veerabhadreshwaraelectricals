@@ -120,6 +120,7 @@ html[data-theme="light"] svg [stroke="#15803D"]{stroke:#15803D!important}
 .theme-switch[aria-checked="true"] .theme-switch-sun{display:block}
 html[data-theme="light"] .theme-switch{color:#111827}
 @media(prefers-reduced-motion:reduce){.theme-switch-track,.theme-switch-knob{transition:none}}
+@media(max-width:767px){.theme-switch-label{display:none}}
 </style>
 </head>
 <body class="bg-paperBg text-inkPrimary font-sans antialiased selection:bg-engNavy selection:text-white">
@@ -149,6 +150,8 @@ html[data-theme="light"] .theme-switch{color:#111827}
 <button type="button" onclick="navigateToSection('survey')" class="px-4 py-2 rounded-md bg-engNavy hover:bg-engNavyDark text-white font-semibold transition-colors">Request Survey</button>
 </nav>
 
+<button type="button" id="theme-toggle-mobile" onclick="toggleTheme()" class="theme-switch md:hidden" role="switch" aria-label="Switch to light mode" aria-checked="false"><span class="theme-switch-track" aria-hidden="true"><span class="theme-switch-knob"><svg class="theme-switch-moon" viewBox="0 0 20 20" fill="currentColor"><path d="M16.5 12.2A7.2 7.2 0 0 1 7.8 3.5a7.3 7.3 0 1 0 8.7 8.7Z"/></svg><svg class="theme-switch-sun" viewBox="0 0 20 20" fill="currentColor"><path d="M10 5.2a4.8 4.8 0 1 0 0 9.6 4.8 4.8 0 0 0 0-9.6ZM9 1h2v2H9V1Zm0 16h2v2H9v-2ZM1 9h2v2H1V9Zm16 0h2v2h-2V9ZM3.64 2.22l1.42-1.42 1.41 1.42-1.41 1.41-1.42-1.41Zm9.9 14.14 1.42-1.42 1.41 1.42-1.41 1.41-1.42-1.41ZM15 2.22l1.42-1.42 1.41 1.42-1.41 1.41L15 2.22ZM1.93 15.07l1.41-1.42 1.42 1.42-1.42 1.41-1.41-1.41Z"/></svg></span></span><span class="theme-switch-label">Dark mode</span></button>
+
 <button type="button" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-md border border-ruleBorder text-inkPrimary hover:bg-paperBg" aria-label="Toggle Navigation Menu">
 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
 </button>
@@ -159,7 +162,6 @@ html[data-theme="light"] .theme-switch{color:#111827}
 <button type="button" onclick="navigateToSection('estimator'); toggleMobileMenu();" class="block w-full text-left py-2 text-sm font-medium text-inkPrimary">Scope Estimator</button>
 <button type="button" onclick="navigateToSection('divisions'); toggleMobileMenu();" class="block w-full text-left py-2 text-sm font-medium text-inkPrimary">Divisions</button>
 <button type="button" onclick="navigateToSection('survey'); toggleMobileMenu();" class="block w-full text-left py-2 text-sm font-medium text-inkPrimary">Site Survey</button>
-<button type="button" id="theme-toggle-mobile" onclick="toggleTheme()" class="theme-switch py-2 text-sm font-medium text-inkPrimary" role="switch" aria-label="Switch to light mode" aria-checked="false"><span class="theme-switch-track" aria-hidden="true"><span class="theme-switch-knob"><svg class="theme-switch-moon" viewBox="0 0 20 20" fill="currentColor"><path d="M16.5 12.2A7.2 7.2 0 0 1 7.8 3.5a7.3 7.3 0 1 0 8.7 8.7Z"/></svg><svg class="theme-switch-sun" viewBox="0 0 20 20" fill="currentColor"><path d="M10 5.2a4.8 4.8 0 1 0 0 9.6 4.8 4.8 0 0 0 0-9.6ZM9 1h2v2H9V1Zm0 16h2v2H9v-2ZM1 9h2v2H1V9Zm16 0h2v2h-2V9ZM3.64 2.22l1.42-1.42 1.41 1.42-1.41 1.41-1.42-1.41Zm9.9 14.14 1.42-1.42 1.41 1.42-1.41 1.41-1.42-1.41ZM15 2.22l1.42-1.42 1.41 1.42-1.41 1.41L15 2.22ZM1.93 15.07l1.41-1.42 1.42 1.42-1.42 1.41-1.41-1.41Z"/></svg></span></span><span class="theme-switch-label">Dark mode</span></button>
 <button type="button" onclick="navigateToSection('survey'); toggleMobileMenu();" class="w-full py-2.5 rounded-md bg-engNavy text-white text-sm font-semibold">Request Survey</button>
 </div>
 </header>
